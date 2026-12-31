@@ -23,37 +23,85 @@ DEFAULT_API_ID = 2040
 DEFAULT_API_HASH = "b18441a1ff607e10a989891a5462e627"
 PLATFORM_API = {
     "android": (6, "eb06d4abfb49dc3eeb1aeb98ae0f581e"),
+    "android_beta": (4, "014b35b6184100b085b0d0572f9b5103"),
+    "android_x": (21724, "3e0cb5efcd52300aec5994fdfc5bdc16"),
     "ios": (10840, "33c45224029d59cb3ad0c16576128f81"),
+    "ios_beta": (8, "7245de8e747a0d6fbe11f7cc14fcc0bb"),
     "desktop": (2040, "b18441a1ff607e10a989891a5462e627"),
     "desktop_windows": (2040, "b18441a1ff607e10a989891a5462e627"),
     "desktop_linux": (2040, "b18441a1ff607e10a989891a5462e627"),
     "macos": (2834, "68875f756c9b437a8b916ca3de215815"),
+    "web_k": (1025907, "452b0359b988148995f22ff0f4229750"),
+    "web": (2496, "8da85b0d5bfe62527e5b244c209159c3"),
+    "cli": (2899, "36722c72256a24c1225de00eb6a1ca74"),
     "nagram": (11535358, "33d372962fadb01df47e6ceed4e33cd6"),
     "nicegram": (94575, "a3406de8d171bb422bb6ddf3bbd800e2"),
+    "plus": (16623, "8c9dbfe58437d1739540f5d53c72ae4b"),
     "custom": None
 }
 PLATFORM_OPTIONS = (
     ("android", "Android"),
+    ("android_beta", "Android Beta"),
+    ("android_x", "Telegram X (Android)"),
     ("ios", "iOS"),
+    ("ios_beta", "iOS Beta"),
     ("desktop", "Desktop"),
     ("desktop_windows", "Desktop (Windows)"),
     ("desktop_linux", "Desktop (Linux)"),
     ("macos", "macOS"),
+    ("web_k", "Web K"),
+    ("web", "Web"),
+    ("cli", "CLI"),
     ("nagram", "Nagram"),
     ("nicegram", "Nicegram"),
+    ("plus", "Plus Messenger"),
     ("custom", "Custom")
 )
-OFFICIAL_PLATFORMS = {"android", "ios", "desktop", "desktop_windows", "desktop_linux", "macos"}
+OFFICIAL_PLATFORMS = {
+    "android",
+    "android_beta",
+    "android_x",
+    "ios",
+    "ios_beta",
+    "desktop",
+    "desktop_windows",
+    "desktop_linux",
+    "macos",
+    "web_k",
+    "web",
+    "cli"
+}
 PLATFORM_DEVICE_MAP = {
     "android": ["android"],
+    "android_beta": ["android_beta", "android"],
+    "android_x": ["android_x"],
     "nagram": ["android"],
+    "plus": ["plus"],
     "ios": ["ios"],
+    "ios_beta": ["ios_beta", "ios"],
     "nicegram": ["ios"],
     "macos": ["macos"],
     "desktop_windows": ["desktop_windows"],
     "desktop_linux": ["desktop_linux"],
     "desktop": ["desktop_windows", "desktop_linux"],
-    "custom": ["random", "desktop_windows", "desktop_linux", "macos", "android", "ios"]
+    "web_k": ["web_k"],
+    "web": ["web"],
+    "cli": ["cli"],
+    "custom": [
+        "random",
+        "desktop_windows",
+        "desktop_linux",
+        "macos",
+        "android",
+        "android_beta",
+        "android_x",
+        "plus",
+        "ios",
+        "ios_beta",
+        "web_k",
+        "web",
+        "cli"
+    ]
 }
 DEVICE_POOL = {
     "desktop_windows": [
@@ -61,6 +109,12 @@ DEVICE_POOL = {
         {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.10.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
         {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.11.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-GB"},
         {"device_model": "Desktop", "system_version": "Windows 10", "app_version": "5.9.2 x64", "lang_pack": "tdesktop", "system_lang_code": "de-DE"},
+        {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.12.3 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
+        {"device_model": "Desktop", "system_version": "Windows 10", "app_version": "5.12.3 x64", "lang_pack": "tdesktop", "system_lang_code": "fr-FR"},
+        {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.13.1 x64", "lang_pack": "tdesktop", "system_lang_code": "es-ES"},
+        {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.13.1 x64", "lang_pack": "tdesktop", "system_lang_code": "ja-JP"},
+        {"device_model": "Desktop", "system_version": "Windows 10", "app_version": "5.11.0 x64", "lang_pack": "tdesktop", "system_lang_code": "ru-RU"},
+        {"device_model": "Desktop", "system_version": "Windows 11", "app_version": "5.14.0 x64", "lang_pack": "tdesktop", "system_lang_code": "en-CA"},
     ],
     "desktop_linux": [
         {"device_model": "Desktop", "system_version": "Ubuntu 24.04 LTS", "app_version": "5.10.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
@@ -68,32 +122,77 @@ DEVICE_POOL = {
         {"device_model": "Desktop", "system_version": "Fedora Linux 40", "app_version": "5.11.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
         {"device_model": "Desktop", "system_version": "Arch Linux", "app_version": "5.11.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
         {"device_model": "Desktop", "system_version": "Debian GNU/Linux 12", "app_version": "5.9.2 x64", "lang_pack": "tdesktop", "system_lang_code": "fr-FR"},
+        {"device_model": "Desktop", "system_version": "Ubuntu 22.04 LTS", "app_version": "5.12.3 x64", "lang_pack": "tdesktop", "system_lang_code": "en-GB"},
+        {"device_model": "Desktop", "system_version": "Fedora Linux 41", "app_version": "5.13.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
+        {"device_model": "Desktop", "system_version": "Manjaro Linux", "app_version": "5.12.0 x64", "lang_pack": "tdesktop", "system_lang_code": "de-DE"},
+        {"device_model": "Desktop", "system_version": "Pop!_OS 22.04 LTS", "app_version": "5.11.1 x64", "lang_pack": "tdesktop", "system_lang_code": "en-US"},
+        {"device_model": "Desktop", "system_version": "openSUSE Tumbleweed", "app_version": "5.13.1 x64", "lang_pack": "tdesktop", "system_lang_code": "es-ES"},
     ],
     "macos": [
         {"device_model": "MacBookPro18,1", "system_version": "macOS 14.6.1 23G93", "app_version": "11.2.1", "lang_pack": "macos", "system_lang_code": "en-US"},
         {"device_model": "MacBookAir10,1", "system_version": "macOS 13.7 22H19", "app_version": "11.2.1", "lang_pack": "macos", "system_lang_code": "en-US"},
         {"device_model": "Macmini9,1", "system_version": "macOS 15.3.1 24D70", "app_version": "11.2.1", "lang_pack": "macos", "system_lang_code": "en-US"},
         {"device_model": "MacBookPro17,1", "system_version": "macOS 12.7.6 21H1320", "app_version": "11.1.0", "lang_pack": "macos", "system_lang_code": "en-GB"},
+        {"device_model": "MacBookAir14,2", "system_version": "macOS 15.2 24C101", "app_version": "11.3.0", "lang_pack": "macos", "system_lang_code": "en-US"},
+        {"device_model": "MacBookPro18,3", "system_version": "macOS 14.7 23H124", "app_version": "11.3.0", "lang_pack": "macos", "system_lang_code": "de-DE"},
+        {"device_model": "MacBookPro19,1", "system_version": "macOS 15.3 24D60", "app_version": "11.4.0", "lang_pack": "macos", "system_lang_code": "en-US"},
+        {"device_model": "Mac15,3", "system_version": "macOS 15.4 24E248", "app_version": "11.5.0", "lang_pack": "macos", "system_lang_code": "fr-FR"},
+        {"device_model": "Mac14,7", "system_version": "macOS 14.5 23F79", "app_version": "11.2.0", "lang_pack": "macos", "system_lang_code": "ja-JP"},
+        {"device_model": "iMac21,1", "system_version": "macOS 14.6.1 23G93", "app_version": "11.2.1", "lang_pack": "macos", "system_lang_code": "en-GB"},
     ],
     "android": [
         {"device_model": "samsung SM-S918B", "system_version": "SDK 34", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "samsung SM-A546B", "system_version": "SDK 34", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "samsung SM-G990B", "system_version": "SDK 33", "app_version": "11.1.0 (250324198)", "lang_pack": "android", "system_lang_code": "en-GB"},
         {"device_model": "samsung SM-M536B", "system_version": "SDK 33", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "es-ES"},
+        {"device_model": "samsung SM-S928B", "system_version": "SDK 35", "app_version": "11.4.2 (254224198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "samsung SM-S938B", "system_version": "SDK 36", "app_version": "11.5.1 (256124198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Xiaomi 23049RAD8G", "system_version": "SDK 33", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Xiaomi 2201117TG", "system_version": "SDK 33", "app_version": "11.1.0 (250324198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Xiaomi M2012K11G", "system_version": "SDK 32", "app_version": "11.0.2 (249824198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Xiaomi 23127PN0CC", "system_version": "SDK 34", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "zh-CN"},
+        {"device_model": "Xiaomi 24030PN60G", "system_version": "SDK 35", "app_version": "11.4.2 (254224198)", "lang_pack": "android", "system_lang_code": "en-GB"},
         {"device_model": "Google Pixel 7", "system_version": "SDK 34", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Google Pixel 8 Pro", "system_version": "SDK 35", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Google Pixel 9 Pro", "system_version": "SDK 35", "app_version": "11.5.1 (256124198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "Google Pixel 6a", "system_version": "SDK 33", "app_version": "11.1.0 (250324198)", "lang_pack": "android", "system_lang_code": "de-DE"},
         {"device_model": "OnePlus CPH2447", "system_version": "SDK 34", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "OnePlus NE2215", "system_version": "SDK 33", "app_version": "11.1.0 (250324198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "OnePlus CPH2581", "system_version": "SDK 35", "app_version": "11.4.2 (254224198)", "lang_pack": "android", "system_lang_code": "en-GB"},
         {"device_model": "OPPO CPH2343", "system_version": "SDK 33", "app_version": "11.2.1 (250924198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "vivo V2170", "system_version": "SDK 33", "app_version": "11.1.0 (250324198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "realme RMX3031", "system_version": "SDK 32", "app_version": "11.0.2 (249824198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "motorola XT2143-1", "system_version": "SDK 32", "app_version": "11.0.2 (249824198)", "lang_pack": "android", "system_lang_code": "en-US"},
         {"device_model": "HUAWEI ALS-L29", "system_version": "SDK 31", "app_version": "10.9.0 (246824198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Nothing A065", "system_version": "SDK 34", "app_version": "11.3.0 (252124198)", "lang_pack": "android", "system_lang_code": "en-GB"},
+    ],
+    "android_beta": [
+        {"device_model": "Google Pixel 9", "system_version": "SDK 36", "app_version": "11.6.0-beta (258024198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "samsung SM-S921B", "system_version": "SDK 35", "app_version": "11.5.5-beta (257224198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Xiaomi 23113RKC6G", "system_version": "SDK 35", "app_version": "11.5.5-beta (257224198)", "lang_pack": "android", "system_lang_code": "en-GB"},
+        {"device_model": "OnePlus CPH2609", "system_version": "SDK 35", "app_version": "11.6.0-beta (258024198)", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Google Pixel 8", "system_version": "SDK 35", "app_version": "11.5.0-beta (256424198)", "lang_pack": "android", "system_lang_code": "de-DE"},
+        {"device_model": "samsung SM-A556B", "system_version": "SDK 34", "app_version": "11.4.9-beta (255824198)", "lang_pack": "android", "system_lang_code": "fr-FR"},
+    ],
+    "plus": [
+        {"device_model": "samsung SM-S918B", "system_version": "SDK 34", "app_version": "13.4.6.2", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Xiaomi 23127PN0CC", "system_version": "SDK 34", "app_version": "13.4.6.2", "lang_pack": "android", "system_lang_code": "zh-CN"},
+        {"device_model": "Google Pixel 8 Pro", "system_version": "SDK 35", "app_version": "12.10.1.1", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "samsung SM-A546B", "system_version": "SDK 34", "app_version": "12.10.1.1", "lang_pack": "android", "system_lang_code": "en-GB"},
+        {"device_model": "OnePlus CPH2581", "system_version": "SDK 35", "app_version": "13.4.6.2", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Xiaomi 24030PN60G", "system_version": "SDK 35", "app_version": "13.4.6.2", "lang_pack": "android", "system_lang_code": "es-ES"},
+        {"device_model": "Google Pixel 9 Pro", "system_version": "SDK 35", "app_version": "13.4.6.2", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "samsung SM-S928B", "system_version": "SDK 35", "app_version": "12.10.1.1", "lang_pack": "android", "system_lang_code": "de-DE"},
+    ],
+    "android_x": [
+        {"device_model": "samsung SM-S938B", "system_version": "SDK 36", "app_version": "0.29.0.1814-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Xiaomi 23049RAD8G", "system_version": "SDK 34", "app_version": "0.28.3.1785-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "Google Pixel 7", "system_version": "SDK 35", "app_version": "0.28.3.1785-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "OnePlus CPH2447", "system_version": "SDK 34", "app_version": "0.29.0.1814-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-GB"},
+        {"device_model": "Google Pixel 9 Pro", "system_version": "SDK 35", "app_version": "0.29.0.1814-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-US"},
+        {"device_model": "samsung SM-S928B", "system_version": "SDK 35", "app_version": "0.29.0.1814-arm64-v8a", "lang_pack": "android", "system_lang_code": "fr-FR"},
+        {"device_model": "Xiaomi 24030PN60G", "system_version": "SDK 35", "app_version": "0.28.3.1785-arm64-v8a", "lang_pack": "android", "system_lang_code": "de-DE"},
+        {"device_model": "Nothing A065", "system_version": "SDK 34", "app_version": "0.28.3.1785-arm64-v8a", "lang_pack": "android", "system_lang_code": "en-GB"},
     ],
     "ios": [
         {"device_model": "iPhone 14,5", "system_version": "iOS 18.3.1 22D72", "app_version": "11.2.1", "lang_pack": "ios", "system_lang_code": "en-US"},
@@ -104,6 +203,42 @@ DEVICE_POOL = {
         {"device_model": "iPhone 12,2", "system_version": "iOS 16.6.1 20G81", "app_version": "11.0.2", "lang_pack": "ios", "system_lang_code": "en-US"},
         {"device_model": "iPhone 14,7", "system_version": "iOS 17.4.1 21E236", "app_version": "11.2.1", "lang_pack": "ios", "system_lang_code": "fr-FR"},
         {"device_model": "iPad 13,1", "system_version": "iOS 17.5.1 21F90", "app_version": "11.2.1", "lang_pack": "ios", "system_lang_code": "en-US"},
+        {"device_model": "iPhone 17,2", "system_version": "iOS 18.4 22E240", "app_version": "11.5.0", "lang_pack": "ios", "system_lang_code": "en-US"},
+        {"device_model": "iPhone 16,1", "system_version": "iOS 18.3 22D63", "app_version": "11.4.0", "lang_pack": "ios", "system_lang_code": "ja-JP"},
+        {"device_model": "iPhone 15,4", "system_version": "iOS 18.2.1 22C161", "app_version": "11.3.0", "lang_pack": "ios", "system_lang_code": "de-DE"},
+        {"device_model": "iPad 14,3", "system_version": "iPadOS 18.3.1 22D72", "app_version": "11.2.1", "lang_pack": "ios", "system_lang_code": "en-GB"},
+    ],
+    "ios_beta": [
+        {"device_model": "iPhone 17,1", "system_version": "iOS 18.4 22E5216h", "app_version": "11.6.0 (29910)", "lang_pack": "ios", "system_lang_code": "en-US"},
+        {"device_model": "iPhone 16,2", "system_version": "iOS 18.4 22E5216h", "app_version": "11.6.0 (29910)", "lang_pack": "ios", "system_lang_code": "en-GB"},
+        {"device_model": "iPhone 15,3", "system_version": "iOS 18.3 22D5055b", "app_version": "11.5.1 (29740)", "lang_pack": "ios", "system_lang_code": "en-US"},
+        {"device_model": "iPhone 14,5", "system_version": "iOS 18.2 22C5142a", "app_version": "11.4.2 (29510)", "lang_pack": "ios", "system_lang_code": "fr-FR"},
+        {"device_model": "iPhone 17,2", "system_version": "iOS 18.5 22F5042g", "app_version": "11.7.0 (30120)", "lang_pack": "ios", "system_lang_code": "en-US"},
+        {"device_model": "iPad 14,5", "system_version": "iPadOS 18.4 22E5216h", "app_version": "11.6.0 (29910)", "lang_pack": "ios", "system_lang_code": "de-DE"},
+    ],
+    "web_k": [
+        {"device_model": "Chrome 131", "system_version": "Windows 10", "app_version": "2.2.0 K", "lang_pack": "webk", "system_lang_code": "en-US"},
+        {"device_model": "Chrome 132", "system_version": "Windows 11", "app_version": "2.2.0 K", "lang_pack": "webk", "system_lang_code": "en-US"},
+        {"device_model": "Chrome 131", "system_version": "macOS", "app_version": "2.1.5 K", "lang_pack": "webk", "system_lang_code": "en-GB"},
+        {"device_model": "Firefox 133", "system_version": "Linux", "app_version": "2.2.0 K", "lang_pack": "webk", "system_lang_code": "en-US"},
+        {"device_model": "Edge 131", "system_version": "Windows 11", "app_version": "2.2.0 K", "lang_pack": "webk", "system_lang_code": "de-DE"},
+        {"device_model": "Safari 18.2", "system_version": "macOS", "app_version": "2.1.5 K", "lang_pack": "webk", "system_lang_code": "fr-FR"},
+    ],
+    "web": [
+        {"device_model": "Chrome 131", "system_version": "Windows 11", "app_version": "10.9.5 A", "lang_pack": "weba", "system_lang_code": "en-US"},
+        {"device_model": "Chrome 132", "system_version": "macOS", "app_version": "10.9.7 A", "lang_pack": "weba", "system_lang_code": "en-US"},
+        {"device_model": "Firefox 133", "system_version": "Windows 10", "app_version": "10.9.5 A", "lang_pack": "weba", "system_lang_code": "en-GB"},
+        {"device_model": "Edge 131", "system_version": "Windows 11", "app_version": "10.9.7 A", "lang_pack": "weba", "system_lang_code": "es-ES"},
+        {"device_model": "Safari 18.2", "system_version": "macOS", "app_version": "10.9.5 A", "lang_pack": "weba", "system_lang_code": "en-US"},
+        {"device_model": "Chrome 131", "system_version": "Linux", "app_version": "10.9.5 A", "lang_pack": "weba", "system_lang_code": "de-DE"},
+    ],
+    "cli": [
+        {"device_model": "PC 64bit", "system_version": "Ubuntu 24.04 LTS", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-US"},
+        {"device_model": "PC 64bit", "system_version": "Debian GNU/Linux 12", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-US"},
+        {"device_model": "PC 64bit", "system_version": "Fedora Linux 40", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-GB"},
+        {"device_model": "PC 64bit", "system_version": "Arch Linux", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-US"},
+        {"device_model": "ARM64", "system_version": "Ubuntu 22.04 LTS", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-US"},
+        {"device_model": "PC 64bit", "system_version": "Alpine Linux 3.20", "app_version": "1.4.1", "lang_pack": "", "system_lang_code": "en-US"},
     ],
 }
 DEVICE_POOL_OPTIONS = (
@@ -112,7 +247,14 @@ DEVICE_POOL_OPTIONS = (
     ("desktop_linux", "Desktop (Linux)"),
     ("macos", "macOS"),
     ("android", "Android"),
+    ("android_beta", "Android Beta"),
+    ("android_x", "Telegram X (Android)"),
+    ("plus", "Plus Messenger (Android)"),
     ("ios", "iOS"),
+    ("ios_beta", "iOS Beta"),
+    ("web_k", "Web K"),
+    ("web", "Web"),
+    ("cli", "CLI"),
 )
 DEFAULT_DEVICE = {
     "device_model": "Desktop",
@@ -410,7 +552,7 @@ PLATFORM_SCRIPT = """<script>
 var PLATFORM_DATA = __PLATFORM_DATA__;
 var PLATFORM_DEVICE_MAP = __PLATFORM_DEVICE_MAP__;
 var DEVICE_LABELS = __DEVICE_LABELS__;
-var OFFICIAL_PLATFORMS = ["android", "ios", "desktop", "desktop_windows", "desktop_linux", "macos"];
+var OFFICIAL_PLATFORMS = ["android", "android_beta", "android_x", "ios", "ios_beta", "desktop", "desktop_windows", "desktop_linux", "macos", "web_k", "web", "cli"];
 function platformText(value) {
 if (value === "custom") {
 return "Custom API credentials.";
@@ -422,7 +564,7 @@ return "";
 var text = "API_ID: " + item[0] + " | API_HASH: " + item[1];
 if (OFFICIAL_PLATFORMS.indexOf(value) >= 0) {
 text += " | WARNING: official API IDs are shared by many tools and may get accounts banned.";
-} else if (value === "nagram" || value === "nicegram") {
+} else if (value === "nagram" || value === "nicegram" || value === "plus") {
 text += " | Third-party client API.";
 }
 return text;
@@ -983,6 +1125,31 @@ def get_credentials(meta):
     return api_id, api_hash
 
 
+CODE_SENDERS = (777000, 42777, 424000, 42400, 33300, 22222)
+CODE_PATTERN = re.compile(r"(?<![\dA-Za-z])(\d{5,6})(?![\dA-Za-z])")
+
+
+def extract_code(text):
+    match = CODE_PATTERN.search(text or "")
+    return match.group(1) if match else None
+
+
+async def sync_latest_code(account_id, client):
+    try:
+        messages = await client.get_messages(777000, limit=5)
+        for message in messages:
+            code = extract_code(message.message)
+            if not code:
+                continue
+            ts = message.date.timestamp()
+            meta = load_meta(account_id) or {}
+            if time.time() - ts <= 300 and ts > float(meta.get("latest_code_ts", 0) or 0):
+                update_meta(account_id, latest_code=code, latest_code_ts=ts)
+            break
+    except Exception as e:
+        print("sync code failed:", account_id, e)
+
+
 async def ensure_client(account_id):
     lock = get_client_lock(account_id)
     async with lock:
@@ -1014,17 +1181,16 @@ async def ensure_client(account_id):
             @client.on(events.NewMessage)
             async def handler(event):
                 try:
-                    if event.chat_id in (777000, 42777, 424000, 42400, 33300, 22222):
-                        text = event.message.message or ""
-                        match = re.search(r"\b(\d{5,6})\b", text)
-                        if match:
+                    if event.chat_id in CODE_SENDERS:
+                        code = extract_code(event.message.message)
+                        if code:
                             update_meta(
                                 account_id,
-                                latest_code=match.group(1),
+                                latest_code=code,
                                 latest_code_ts=time.time()
                             )
-                except Exception:
-                    pass
+                except Exception as e:
+                    print("code handler failed:", account_id, e)
 
             main_loop.create_task(client.run_until_disconnected())
 
@@ -1644,6 +1810,7 @@ class Handler(BaseHTTPRequestHandler):
                 client = await ensure_client(account_id)
                 if client is None:
                     return "offline", "no_session"
+                await sync_latest_code(account_id, client)
                 status = await check_account_status(account_id, client)
                 return "active", status
 
@@ -1658,7 +1825,7 @@ class Handler(BaseHTTPRequestHandler):
                 code_ts = float(meta.get("latest_code_ts", 0) or 0)
             except Exception:
                 code_ts = 0
-            if code and time.time() - code_ts <= 1200:
+            if code and time.time() - code_ts <= 300:
                 code_html = html_escape(code)
             else:
                 code_html = "Waiting..."
